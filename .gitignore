@@ -1,0 +1,22 @@
+# Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# OAuth secrets & local credentials
+client_secrets.json
+token.json
+*.credentials.json
+
+# Generated media & temp artifacts
+output/
+tmp/
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
