@@ -18,7 +18,24 @@ from pydantic import BaseModel, Field
 
 from youtube_remixer.config import PipelineConfig
 from youtube_remixer.discovery import TopicCandidate, fetch_authorized_clip
-from youtube_remixer.metadata import GeneratedMetadata, _fit_tags_budget
+from youtube_remixer.metadata import GeneratedMetadata
+
+try:
+    from youtube_remixer.metadata import _fit_tags_budget
+except ImportError:
+    def _fit_tags_budget(raw_tags: list[str], max_chars: int = 480) -> list[str]:
+        fitted: list[str] = []
+        used = 0
+        for item in raw_tags:
+            tag = item.strip().replace('"', "")
+            if not tag or tag.lower() in {t.lower() for t in fitted}:
+                continue
+            cost = len(tag) + (3 if " " in tag else 1)
+            if used + cost > max_chars:
+                continue
+            fitted.append(tag)
+            used += cost
+        return fitted
 from youtube_remixer.remixer import escape_filter_path, find_font_file
 from youtube_remixer.state import StateStore
 from youtube_remixer.uploader import (
