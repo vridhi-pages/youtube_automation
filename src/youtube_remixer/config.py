@@ -37,7 +37,7 @@ class PipelineConfig:
         base = root_dir or Path.cwd()
         duration = max(10, min(58, int(os.getenv("TARGET_DURATION_SEC", "45"))))
         max_uploads = max(1, min(24, int(os.getenv("MAX_UPLOADS_PER_DAY", "5"))))
-        privacy = os.getenv("PRIVACY_STATUS", "private").strip().lower()
+        privacy = os.getenv("PRIVACY_STATUS", "public").strip().lower()
         if privacy not in {"private", "unlisted", "public"}:
             privacy = "private"
 
