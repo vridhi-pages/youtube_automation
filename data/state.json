@@ -1,9 +1,10 @@
 {
   "processed_ids": [
-    "yt:afpXQrrw6qk"
+    "yt:afpXQrrw6qk",
+    "lgtm-music:2026-12-06"
   ],
   "daily_uploads": {
-    "2026-12-06": 1
+    "2026-12-06": 2
   },
   "history": [
     {
@@ -13,6 +14,14 @@
       "uploaded_video_id": "tVBhDubT4FU",
       "title": "World's 1st Space AI Data Center in Orbit! \ud83d\ude80 #Shorts",
       "category_id": "28"
+    },
+    {
+      "timestamp_utc": "2026-12-06T20:17:16.154092+00:00",
+      "source_id": "lgtm-music:2026-12-06",
+      "source_type": "lgtm_music",
+      "uploaded_video_id": "IYYgd3Y_abE",
+      "title": "LGTM: Human & AI Creating Wonders Together | Cinematic Ambient Coding & Science Soundtrack",
+      "category_id": "10"
     }
   ]
 }
