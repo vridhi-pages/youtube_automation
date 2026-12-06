@@ -1,5 +1,18 @@
 {
-  "processed_ids": [],
-  "daily_uploads": {},
-  "history": []
+  "processed_ids": [
+    "yt:afpXQrrw6qk"
+  ],
+  "daily_uploads": {
+    "2026-12-06": 1
+  },
+  "history": [
+    {
+      "timestamp_utc": "2026-12-06T19:16:52.604791+00:00",
+      "source_id": "yt:afpXQrrw6qk",
+      "source_type": "youtube_cc",
+      "uploaded_video_id": "tVBhDubT4FU",
+      "title": "World's 1st Space AI Data Center in Orbit! \ud83d\ude80 #Shorts",
+      "category_id": "28"
+    }
+  ]
 }
