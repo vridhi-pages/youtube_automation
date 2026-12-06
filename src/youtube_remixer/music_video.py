@@ -36,7 +36,20 @@ except ImportError:
             fitted.append(tag)
             used += cost
         return fitted
-from youtube_remixer.remixer import escape_filter_path, find_font_file
+try:
+    from youtube_remixer.remixer import escape_filter_path, find_font_file
+except ImportError:
+    _FONT_CANDIDATES = (
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        Path("C:/Windows/Fonts/arialbd.ttf"),
+    )
+
+    def escape_filter_path(path: Path) -> str:
+        return path.as_posix().replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+
+    def find_font_file() -> Path | None:
+        return next((p for p in _FONT_CANDIDATES if p.exists()), None)
 from youtube_remixer.state import StateStore
 from youtube_remixer.uploader import (
     build_youtube_oauth_client,
