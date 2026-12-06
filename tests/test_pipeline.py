@@ -18,8 +18,13 @@ from youtube_remixer.discovery import (
     parse_google_news_rss,
 )
 from youtube_remixer.metadata import YOUTUBE_CATEGORIES, normalize_metadata
+from youtube_remixer.music_video import (
+    build_music_ffmpeg_command,
+    normalize_music_concept,
+    run_daily_music_pipeline,
+)
 from youtube_remixer.pipeline import run_pipeline
-from youtube_remixer.remixer import build_ffmpeg_command, escape_drawtext
+from youtube_remixer.remixer import build_ffmpeg_command, escape_filter_path
 from youtube_remixer.state import StateStore
 
 
@@ -137,21 +142,37 @@ class TestMetadataAndRemixer(unittest.TestCase):
         self.assertIn("Science Lab", meta.description)
         self.assertIn("NASA Public Domain Video Library", meta.description)
 
+    def test_tags_budget_enforced(self) -> None:
+        candidate = TopicCandidate(
+            source_id="yt:abc123",
+            source_type="youtube_cc",
+            title="AI Chips",
+            summary="Summary",
+            publisher="Lab",
+            url="https://www.youtube.com/watch?v=abc123",
+            view_count=100,
+            license_label="Creative Commons (CC BY)",
+        )
+        many_tags = [f"very long seo keyword phrase number {i}" for i in range(30)]
+        meta = normalize_metadata({"tags": many_tags}, candidate, "NASA")
+        self.assertLessEqual(sum(len(t) for t in meta.tags), 480)
+        self.assertGreater(len(meta.tags), 5)
+
     def test_ffmpeg_command_and_escaping(self) -> None:
-        escaped = escape_drawtext("AI: 100% 'Next' Gen\nLine2")
-        self.assertNotIn("\n", escaped)
-        self.assertIn("\\:", escaped)
-        self.assertIn("\\%", escaped)
+        escaped = escape_filter_path(Path("C:/Fonts/DejaVuSans-Bold.ttf"))
+        self.assertEqual(escaped, "C\\:/Fonts/DejaVuSans-Bold.ttf")
 
         cmd = build_ffmpeg_command(
             input_video=Path("in.mp4"),
             output_video=Path("out.mp4"),
-            hook_text="Space Discovery: 2026",
-            credit_text="Source: NASA",
+            hook_textfile=Path("out.hook.txt"),
+            credit_textfile=Path("out.credit.txt"),
             duration_sec=45,
         )
         self.assertEqual(cmd[0], "ffmpeg")
-        self.assertIn("1080:1920", " ".join(cmd))
+        filter_str = " ".join(cmd)
+        self.assertIn("1080:1920", filter_str)
+        self.assertIn("textfile='out.hook.txt':expansion=none", filter_str)
         self.assertEqual(cmd[-1], "out.mp4")
 
 
@@ -173,7 +194,7 @@ class TestPipelineOrchestration(unittest.TestCase):
 
             cfg = PipelineConfig(
                 gemini_api_key="fake-gemini",
-                gemini_model="gemini-3.5-flash-lite",
+                gemini_model="gemini-4-neon",
                 youtube_client_id="",
                 youtube_client_secret="",
                 youtube_refresh_token="",
@@ -231,6 +252,99 @@ class TestPipelineOrchestration(unittest.TestCase):
             self.assertEqual(result["status"], "dry_run_complete")
             self.assertEqual(result["candidate"], "yt:vid99")
             self.assertEqual(result["category_id"], "28")
+
+
+class TestDailyMusicVideo(unittest.TestCase):
+    def test_music_concept_and_ffmpeg_synth_command(self) -> None:
+        concept = normalize_music_concept(
+            {
+                "title": "LGTM: Humans & AI Wonders ✨ | Ambient Focus Music",
+                "description": "Uplifting music celebrating human-AI breakthroughs.",
+                "tags": ["LGTM", "AI music video", "ambient focus music"],
+                "hook_overlay": "LGTM: Humans + AI Wonders",
+                "visual_search_query": "aurora space earth",
+                "base_freq_hz": 174.0,
+            },
+            run_date="2026-12-07",
+            clip_credit="NASA Public Domain Video Library",
+        )
+        self.assertEqual(concept.metadata.category_id, "10")
+        self.assertIn("2026-12-07", concept.metadata.description)
+
+        cmd = build_music_ffmpeg_command(
+            input_video=Path("clip.mp4"),
+            output_video=Path("music.mp4"),
+            hook_textfile=Path("music.hook.txt"),
+            credit_textfile=Path("music.credit.txt"),
+            duration_sec=45,
+            base_freq_hz=174.0,
+            music_path=None,
+        )
+        filter_str = " ".join(cmd)
+        self.assertIn("amix=inputs=4", filter_str)
+        self.assertIn("sine=frequency=174.0", filter_str)
+
+    def test_daily_music_pipeline_dry_run_mocked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clips_dir = root / "assets" / "clips"
+            clips_dir.mkdir(parents=True)
+            (clips_dir / "space.mp4").write_bytes(b"fake-mp4")
+
+            state_path = root / "data" / "state.json"
+            state_path.parent.mkdir(parents=True)
+            state_path.write_text(
+                json.dumps({"processed_ids": [], "daily_uploads": {}, "history": []}),
+                encoding="utf-8",
+            )
+
+            cfg = PipelineConfig(
+                gemini_api_key="fake-gemini",
+                gemini_model="gemini-3.5-flash-lite",
+                youtube_client_id="",
+                youtube_client_secret="",
+                youtube_refresh_token="",
+                youtube_api_key="",
+                discovery_mode="hybrid",
+                niche_query="music",
+                region_code="IN",
+                relevance_language="en",
+                target_duration_sec=45,
+                max_uploads_per_day=24,
+                privacy_status="public",
+                pexels_api_key="",
+                zapier_webhook_url="",
+                state_path=state_path,
+                assets_clips_dir=clips_dir,
+                assets_music_dir=root / "assets" / "music",
+                output_dir=root / "output",
+            )
+
+            concept = normalize_music_concept(
+                {
+                    "title": "LGTM: Starlight Code & AI Wonders | Ambient Music",
+                    "description": "Celebration of human and AI creativity.",
+                    "tags": ["LGTM", "ambient music", "Vridhi Pages"],
+                    "hook_overlay": "LGTM: Building Wonders With AI",
+                    "visual_search_query": "earth aurora",
+                    "base_freq_hz": 196.0,
+                },
+                run_date="2026-12-07",
+                clip_credit="Local authorized clip",
+            )
+
+            with (
+                patch("youtube_remixer.music_video.generate_lgtm_music_concept", return_value=concept),
+                patch(
+                    "youtube_remixer.music_video.render_music_video",
+                    return_value=root / "output" / "daily_lgtm_music.mp4",
+                ),
+            ):
+                result = run_daily_music_pipeline(cfg, dry_run=True)
+
+            self.assertEqual(result["status"], "dry_run_complete")
+            self.assertEqual(result["category_id"], "10")
+            self.assertIn("LGTM", result["title"])
 
 
 if __name__ == "__main__":
