@@ -1,10 +1,12 @@
 {
   "processed_ids": [
     "yt:afpXQrrw6qk",
-    "lgtm-music:2026-12-06"
+    "lgtm-music:2026-12-06",
+    "lgtm-music:2026-12-07"
   ],
   "daily_uploads": {
-    "2026-12-06": 2
+    "2026-12-06": 2,
+    "2026-12-07": 1
   },
   "history": [
     {
@@ -21,6 +23,14 @@
       "source_type": "lgtm_music",
       "uploaded_video_id": "IYYgd3Y_abE",
       "title": "LGTM: Human & AI Creating Wonders Together | Cinematic Ambient Coding & Science Soundtrack",
+      "category_id": "10"
+    },
+    {
+      "timestamp_utc": "2026-12-07T13:57:31.252030+00:00",
+      "source_id": "lgtm-music:2026-12-07",
+      "source_type": "lgtm_music",
+      "uploaded_video_id": "3NXjz7TKaHY",
+      "title": "LGTM: The Future of Creation | Human & AI Ambient Soundtrack for Deep Work & Innovation",
       "category_id": "10"
     }
   ]
