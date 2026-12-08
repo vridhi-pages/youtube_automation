@@ -2,11 +2,13 @@
   "processed_ids": [
     "yt:afpXQrrw6qk",
     "lgtm-music:2026-12-06",
-    "lgtm-music:2026-12-07"
+    "lgtm-music:2026-12-07",
+    "yt:OnPHQGBzU3Q"
   ],
   "daily_uploads": {
     "2026-12-06": 2,
-    "2026-12-07": 1
+    "2026-12-07": 1,
+    "2026-12-08": 1
   },
   "history": [
     {
@@ -32,6 +34,14 @@
       "uploaded_video_id": "3NXjz7TKaHY",
       "title": "LGTM: The Future of Creation | Human & AI Ambient Soundtrack for Deep Work & Innovation",
       "category_id": "10"
+    },
+    {
+      "timestamp_utc": "2026-12-08T21:58:34.451106+00:00",
+      "source_id": "yt:OnPHQGBzU3Q",
+      "source_type": "youtube_cc",
+      "uploaded_video_id": "pxAR5rnk6LM",
+      "title": "What If Earth's Magnetic Field Disappeared? \ud83d\ude30\ud83c\udf0d #Shorts",
+      "category_id": "28"
     }
   ]
 }
