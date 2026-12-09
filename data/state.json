@@ -5,13 +5,14 @@
     "lgtm-music:2026-12-07",
     "yt:OnPHQGBzU3Q",
     "yt:P4qkUd9FGsY",
-    "lgtm-music:2026-12-09"
+    "lgtm-music:2026-12-09",
+    "yt:q8lSVP946T4"
   ],
   "daily_uploads": {
     "2026-12-06": 2,
     "2026-12-07": 1,
     "2026-12-08": 1,
-    "2026-12-09": 2
+    "2026-12-09": 3
   },
   "history": [
     {
@@ -61,6 +62,14 @@
       "uploaded_video_id": "IlZqbLwP1EI",
       "title": "LGTM: Symbiosis of Mind & Machine | Ambient Soundtrack for Human & AI Breakthroughs",
       "category_id": "10"
+    },
+    {
+      "timestamp_utc": "2026-12-09T22:22:19.798020+00:00",
+      "source_id": "yt:q8lSVP946T4",
+      "source_type": "youtube_cc",
+      "uploaded_video_id": "0Se3aTzWK-g",
+      "title": "Why Tech Giants Are Building AI Data Centers on the Moon! #Shorts",
+      "category_id": "28"
     }
   ]
 }
