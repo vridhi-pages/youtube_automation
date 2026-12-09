@@ -3,12 +3,14 @@
     "yt:afpXQrrw6qk",
     "lgtm-music:2026-12-06",
     "lgtm-music:2026-12-07",
-    "yt:OnPHQGBzU3Q"
+    "yt:OnPHQGBzU3Q",
+    "yt:P4qkUd9FGsY"
   ],
   "daily_uploads": {
     "2026-12-06": 2,
     "2026-12-07": 1,
-    "2026-12-08": 1
+    "2026-12-08": 1,
+    "2026-12-09": 1
   },
   "history": [
     {
@@ -41,6 +43,14 @@
       "source_type": "youtube_cc",
       "uploaded_video_id": "pxAR5rnk6LM",
       "title": "What If Earth's Magnetic Field Disappeared? \ud83d\ude30\ud83c\udf0d #Shorts",
+      "category_id": "28"
+    },
+    {
+      "timestamp_utc": "2026-12-09T06:25:27.954128+00:00",
+      "source_id": "yt:P4qkUd9FGsY",
+      "source_type": "youtube_cc",
+      "uploaded_video_id": "Rg7U6HzFrc4",
+      "title": "How Spacecraft Are Designed: Inside Mission Engineering #Shorts",
       "category_id": "28"
     }
   ]
