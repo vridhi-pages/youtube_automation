@@ -7,14 +7,15 @@
     "yt:P4qkUd9FGsY",
     "lgtm-music:2026-12-09",
     "yt:q8lSVP946T4",
-    "yt:Vm-X9XqYUg4"
+    "yt:Vm-X9XqYUg4",
+    "lgtm-music:2026-12-10"
   ],
   "daily_uploads": {
     "2026-12-06": 2,
     "2026-12-07": 1,
     "2026-12-08": 1,
     "2026-12-09": 3,
-    "2026-12-10": 1
+    "2026-12-10": 2
   },
   "history": [
     {
@@ -80,6 +81,14 @@
       "uploaded_video_id": "1z2XynOijfg",
       "title": "Warp Drive Footage Uncovered? Inside Lawrence AI #Shorts",
       "category_id": "28"
+    },
+    {
+      "timestamp_utc": "2026-12-10T18:40:55.842204+00:00",
+      "source_id": "lgtm-music:2026-12-10",
+      "source_type": "lgtm_music",
+      "uploaded_video_id": "Gep0pGPXbgs",
+      "title": "LGTM: Infinite Horizons | Human & AI Ambient Music for Breakthroughs & Deep Work",
+      "category_id": "10"
     }
   ]
 }
