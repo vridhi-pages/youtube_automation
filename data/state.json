@@ -10,7 +10,8 @@
     "yt:Vm-X9XqYUg4",
     "lgtm-music:2026-12-10",
     "yt:nOLQsPkDi_k",
-    "lgtm-music:2026-12-11"
+    "lgtm-music:2026-12-11",
+    "yt:dpS0U2-l-vs"
   ],
   "daily_uploads": {
     "2026-12-06": 2,
@@ -18,7 +19,7 @@
     "2026-12-08": 1,
     "2026-12-09": 3,
     "2026-12-10": 2,
-    "2026-12-11": 2
+    "2026-12-11": 3
   },
   "history": [
     {
@@ -108,6 +109,14 @@
       "uploaded_video_id": "9ND4aPBz8hs",
       "title": "LGTM: Harmonic Fusion | Human & AI Ambient Soundtrack for Wonders & Deep Work",
       "category_id": "10"
+    },
+    {
+      "timestamp_utc": "2026-12-11T22:52:45.919554+00:00",
+      "source_id": "yt:dpS0U2-l-vs",
+      "source_type": "youtube_cc",
+      "uploaded_video_id": "CtqwMbkyTrU",
+      "title": "When AI Controls Quantum Computers #Shorts",
+      "category_id": "28"
     }
   ]
 }
