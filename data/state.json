@@ -8,14 +8,16 @@
     "lgtm-music:2026-12-09",
     "yt:q8lSVP946T4",
     "yt:Vm-X9XqYUg4",
-    "lgtm-music:2026-12-10"
+    "lgtm-music:2026-12-10",
+    "yt:nOLQsPkDi_k"
   ],
   "daily_uploads": {
     "2026-12-06": 2,
     "2026-12-07": 1,
     "2026-12-08": 1,
     "2026-12-09": 3,
-    "2026-12-10": 2
+    "2026-12-10": 2,
+    "2026-12-11": 1
   },
   "history": [
     {
@@ -89,6 +91,14 @@
       "uploaded_video_id": "Gep0pGPXbgs",
       "title": "LGTM: Infinite Horizons | Human & AI Ambient Music for Breakthroughs & Deep Work",
       "category_id": "10"
+    },
+    {
+      "timestamp_utc": "2026-12-11T05:16:28.736240+00:00",
+      "source_id": "yt:nOLQsPkDi_k",
+      "source_type": "youtube_cc",
+      "uploaded_video_id": "xUo_vdw64Tw",
+      "title": "Does AI Actually Understand Math? The Shocking Truth #Shorts",
+      "category_id": "28"
     }
   ]
 }
